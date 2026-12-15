@@ -159,13 +159,16 @@
   .card.rv:nth-child(odd){transform:translateX(-50px)}
   .card.rv:nth-child(even){transform:translateX(50px)}
   .card.rv.in{transform:none}
+  /* ===== رفع بهم‌ریختگی و سرریز افقی در موبایل ===== */
+  html,body{max-width:100%;overflow-x:hidden}
+  body{background-attachment:scroll}
+  img{max-width:100%;height:auto}
+  .hero,.marquee,section,.card,.cart-panel{max-width:100%;box-sizing:border-box}
+  .grid{grid-template-columns:1fr}
+  .card .big{font-size:clamp(26px,8vw,46px)}
 </style>
 </head>
 <body>
-<div id="intro" onclick="this.classList.add('hide')">
-  <div class="il">NEW SANAT</div>
-  <div class="is">FITNESS EQUIPMENT</div>
-</div>
 <header>
   <div class="logo">NEW SANAT</div>
   <nav><a href="#products">دستگاه‌ها</a><a href="#about">تولید</a><a href="#contact">تماس</a></nav>
@@ -408,7 +411,6 @@
 
 <script>
   // اینترو: بعد از چند ثانیه خودش محو می‌شه
-  setTimeout(function(){ var i = document.getElementById('intro'); if (i) i.classList.add('hide'); }, 2600);
   // نمایش تدریجی هنگام اسکرول
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
